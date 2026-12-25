@@ -74,7 +74,7 @@ Delete `BepInEx/plugins/KtcDisplayOptions.dll`.
 
 ## Settings file
 
-The menu saves to `BepInEx/config/alejandrolepev.ktcdisplayoptions.cfg`.
+The menu saves to `BepInEx/config/onaaj.ktcdisplayoptions.cfg`.
 
 | Setting | Default | Meaning |
 |---|---|---|
@@ -97,3 +97,7 @@ On macOS, `GameDir` defaults to the standard Steam folder.
 ## Changelog
 
 See [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+[MIT](LICENSE)

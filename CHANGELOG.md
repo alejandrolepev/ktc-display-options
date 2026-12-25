@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+- The settings file is now `onaaj.ktcdisplayoptions.cfg`. To keep the settings of an earlier version, rename the old file.
+- Added the MIT license.
+
 ## 0.2.0
 - Added a build for the Windows version of the game (IL2CPP).
 - The Mono build now covers macOS and native Linux.

@@ -3,7 +3,7 @@
     <Backend Condition="'$(Backend)' == ''">Mono</Backend>
     <AssemblyName>KtcDisplayOptions</AssemblyName>
     <RootNamespace>KtcDisplayOptions</RootNamespace>
-    <Version>0.2.0</Version>
+    <Version>0.2.1</Version>
     <LangVersion>latest</LangVersion>
     <DebugType>none</DebugType>
     <GenerateDependencyFile>false</GenerateDependencyFile>

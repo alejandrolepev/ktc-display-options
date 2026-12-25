@@ -71,7 +71,7 @@ Build commands are in `README.md`. `Backend=Mono` is the default and `Backend=IL
 
 ## Status
 
-Last update: 2026-12-25. Version 0.2.0.
+Last update: 2026-12-25. Version 0.2.1, which only changes the plugin identifier to `onaaj.ktcdisplayoptions` and adds the MIT license. The Windows DLL was compiled, loads without errors, and kept the renamed settings file and its 165 FPS limit. The Mono DLL has not been compiled for 0.2.1.
 
 | System | Compiled | Tested in the game |
 |---|---|---|
@@ -88,6 +88,6 @@ Gamepad navigation is confirmed only on Windows.
    Also replace the package in `test-builds` with the rebuilt DLL if more testing needs it.
 2. **Windows:** no checks pending for 0.2.0.
 3. **Linux:** repeat the checks with the native version, then with Proton.
-4. **macOS:** repeat the checks if shared code changed.
-5. Choose a license, delete `test-builds`, and prepare 1.0.0 and the Nexus page.
+4. **macOS:** compile the Mono DLL for 0.2.1, rename the old settings file to `onaaj.ktcdisplayoptions.cfg` and check that it loads. Repeat the other checks if shared code changed.
+5. Delete `test-builds`, and prepare 1.0.0 and the Nexus page.
 6. Bring KTC Time Control to Windows and Linux in its own repository.

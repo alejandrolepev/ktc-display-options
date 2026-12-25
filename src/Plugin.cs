@@ -12,9 +12,9 @@ namespace KtcDisplayOptions
     [BepInPlugin(Id, Name, Version)]
     public class Plugin : BasePlugin
     {
-        public const string Id = "alejandrolepev.ktcdisplayoptions";
+        public const string Id = "onaaj.ktcdisplayoptions";
         public const string Name = "KTC Display Options";
-        public const string Version = "0.2.0";
+        public const string Version = "0.2.1";
 
         internal static DisplayController Controller { get; private set; }
 
@@ -40,9 +40,9 @@ namespace KtcDisplayOptions
     [BepInPlugin(Id, Name, Version)]
     public class Plugin : BaseUnityPlugin
     {
-        public const string Id = "alejandrolepev.ktcdisplayoptions";
+        public const string Id = "onaaj.ktcdisplayoptions";
         public const string Name = "KTC Display Options";
-        public const string Version = "0.2.0";
+        public const string Version = "0.2.1";
 
         private DisplayController _controller;
 
