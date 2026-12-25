@@ -30,8 +30,10 @@ The limit is a ceiling. It cannot make the game reach a frame rate the computer 
 |---|---|
 | macOS (Apple Silicon, through Rosetta) | Tested on game version 2.5.4 |
 | Windows | Tested on game version 2.5.5 with keyboard, mouse and gamepad |
-| Linux, native version | Built, not tested yet |
-| Linux, Proton | Uses the Windows files, not tested yet |
+| Linux, native version | Tested on game version 2.5.5 with keyboard. Starting it through Steam is not tested yet |
+| Linux, Proton | Tested with Proton 11 on game version 2.5.5 with keyboard, mouse and gamepad, also next to Royal Regalia |
+
+With Proton, VSync may run slightly above the refresh rate of the monitor. For an exact ceiling, use the FPS limit.
 
 Works alongside KTC Time Control. There are two builds with the same options:
 
@@ -58,6 +60,22 @@ Works alongside KTC Time Control. There are two builds with the same options:
 2. In `run_bepinex.sh`, set `executable_name="KingdomTwoCrowns.x86"`, then run `chmod +x run_bepinex.sh`.
 3. Copy the `mono` build of `KtcDisplayOptions.dll` into `BepInEx/plugins`.
 4. In Steam, open Properties > Launch Options and enter `./run_bepinex.sh %command%`.
+
+On laptops with two graphics cards, the native version may use the integrated one. To use an NVIDIA card, enter this instead:
+
+```text
+__NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia ./run_bepinex.sh %command%
+```
+
+## Installation on Linux with Proton
+
+1. In Steam, open Properties > Compatibility and choose a Proton version. Steam downloads the Windows version of the game.
+2. Follow the Windows steps below to install BepInEx and the `il2cpp` build of `KtcDisplayOptions.dll`.
+3. In Steam, open Properties > Launch Options and enter the line below. Without it, no mod loads.
+
+```text
+WINEDLLOVERRIDES="winhttp=n,b" %command%
+```
 
 ## Installation on Windows
 
