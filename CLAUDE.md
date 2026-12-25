@@ -57,12 +57,15 @@ Build commands are in `README.md`. `Backend=Mono` is the default and `Backend=IL
 
 ## Findings
 
-- Checked with game version 2.5.4, Steam build 27502081, Unity 6000.3.8f1.
+- Checked with game version 2.5.4, Steam build 27502081, Unity 6000.3.8f1. On Windows, the menu of that same build shows 2.5.5 (R26039).
 - macOS and native Linux use Mono. Windows uses IL2CPP, and so does Proton because it runs the Windows version.
 - On macOS, Unity reports 60 Hz and its VSync stays at 60 FPS on faster displays. The mod sets `displaySyncEnabled` on the Metal layer and uses the refresh rate as the target. Other systems use Unity's VSync.
 - In windowed mode on a 240 Hz display, the Mac settled near 120 FPS. In full screen it reached 239.
 - The assembly generators in the official BepInEx builds 793 and 794 failed to read the Windows version of the game. This was seen by running them on a Mac, not by starting the game on Windows. Royal Regalia downloads a BepInEx 793 modified by its author; it has not been reviewed here.
 - The Windows DLL was compiled against references made with build 793 after skipping the properties it could not read. Rebuild it against the real `BepInEx/interop` folder on Windows.
+- Windows 11, 2026-12-25: BepInEx be.793 is installed with `interop` generated and Royal Regalia loading. Its generator libraries in `core` are newer than the rest, so it appears to be the modified build.
+- On that system, all 211 type and member references of the 0.2.0 Windows test package resolve against the real `interop`. That DLL loads next to Royal Regalia 3.17.0, detects 240 FPS and logs no errors. No .NET SDK is installed there.
+- Windows checks used simulated keyboard and mouse input and the FPS counter on screen, on the 2560x1600 240 Hz laptop display. In the paused menu, VSync held 240 and every limit (60, 75, 90, 120, 144, 165, 240) was met within 1 FPS, in a window and in full screen. Values survived a restart. Labels were correct in English, French, German, Italian and Japanese. Right after bringing the window to the front, VSync showed about 200 FPS; later menu samples held 240.
 - In IL2CPP code, use `GetComponent<RectTransform>()` instead of casting a `Transform`, and convert lambdas to Unity delegates with `ToUnity`.
 
 ## Status
@@ -72,7 +75,7 @@ Last update: 2026-12-25. Version 0.2.0.
 | System | Compiled | Tested in the game |
 |---|---|---|
 | macOS | Yes | Menu, languages and limits in 0.2.0. The user tested 0.1.0 in the real game |
-| Windows | Yes | No |
+| Windows | Yes | Menu, keyboard, mouse, five languages, limits, VSync and saved settings in 0.2.0, on one display |
 | Linux, native | Yes | No |
 | Linux, Proton | Same DLL as Windows | No |
 
@@ -80,8 +83,8 @@ Not confirmed on any system: gamepad navigation.
 
 ## Next steps
 
-1. **Windows:** find out which BepInEx is installed, rebuild against its `interop` folder and check that the mod loads in `BepInEx/LogOutput.log`.
-2. **Windows:** check both rows with keyboard, mouse and gamepad, saved settings, and FPS with VSync and with each limit, in a window and in full screen, on both 240 Hz displays.
+1. **Windows:** install a .NET SDK with the user's approval, rebuild against the real `interop` folder and check that the new DLL loads.
+2. **Windows:** check the gamepad, the second 240 Hz display, the remaining languages, and sustained FPS with VSync during play.
 3. **Linux:** repeat the checks with the native version, then with Proton.
 4. **macOS:** repeat the checks if shared code changed.
 5. Choose a license, delete `test-builds`, and prepare 1.0.0 and the Nexus page.

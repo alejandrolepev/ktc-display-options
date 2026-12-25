@@ -29,7 +29,7 @@ The limit is a ceiling. It cannot make the game reach a frame rate the computer 
 | System | Status |
 |---|---|
 | macOS (Apple Silicon, through Rosetta) | Tested on game version 2.5.4 |
-| Windows | Built for game version 2.5.4, not tested yet |
+| Windows | Tested on game version 2.5.5 with keyboard and mouse. Gamepad not tested yet |
 | Linux, native version | Built, not tested yet |
 | Linux, Proton | Uses the Windows files, not tested yet |
 
