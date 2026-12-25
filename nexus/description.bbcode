@@ -24,4 +24,12 @@ Tested on macOS (Apple Silicon, through Rosetta) with game version 2.5.4, and on
 [*]Copy KtcDisplayOptions.dll into BepInEx/plugins
 [*]In Steam, open Properties > Launch Options and enter: "/full/path/to/Kingdom Two Crowns/run_bepinex.sh" %command%
 [/list]
+[size=4][b]Installation on Windows[/b][/size]
+The official BepInEx builds 793 and 794 cannot read the current game version, so no mod loads with them. Until a newer official build works, use the unofficial version patched for this game by abevol, the author of Royal Regalia. If Royal Regalia already installed BepInEx, skip the first two steps.
+[list=1]
+[*]Download BepInEx 6 build 793 KTC Fix (Windows x64) from [url=https://github.com/abevol/KTC-ModDevLibs/releases/tag/bepinex-be.793-ktc.1]GitHub[/url]
+[*]If another BepInEx is installed, delete BepInEx/core and BepInEx/interop. Then extract the file next to KingdomTwoCrowns.exe
+[*]Copy the il2cpp build of KtcDisplayOptions.dll into BepInEx/plugins
+[*]Start the game from Steam. The first start takes longer while BepInEx prepares its files
+[/list]
 To uninstall, delete BepInEx/plugins/KtcDisplayOptions.dll.

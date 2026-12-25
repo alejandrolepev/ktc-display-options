@@ -61,9 +61,12 @@ Works alongside KTC Time Control. There are two builds with the same options:
 
 ## Installation on Windows
 
-1. Install a BepInEx 6 build for Unity IL2CPP x64 that supports the current game version. The official builds 793 and 794 could not read it in our checks.
-2. Copy the `il2cpp` build of `KtcDisplayOptions.dll` into `BepInEx/plugins`.
-3. Start the game from Steam. The first start takes longer while BepInEx prepares its files.
+The official BepInEx builds 793 and 794 cannot read the current game version, so no mod loads with them. Until a newer official build works, use the unofficial version patched for this game by abevol, the author of Royal Regalia. If Royal Regalia already installed BepInEx, skip steps 1 and 2.
+
+1. Download [BepInEx 6 build 793 KTC Fix, Windows x64](https://github.com/abevol/KTC-ModDevLibs/releases/tag/bepinex-be.793-ktc.1).
+2. If another BepInEx is installed, delete `BepInEx/core` and `BepInEx/interop`. Then extract the file into the game folder, next to `KingdomTwoCrowns.exe`.
+3. Copy the `il2cpp` build of `KtcDisplayOptions.dll` into `BepInEx/plugins`.
+4. Start the game from Steam. The first start takes longer while BepInEx prepares its files.
 
 ## Uninstall
 
