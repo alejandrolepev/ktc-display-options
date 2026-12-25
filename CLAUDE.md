@@ -71,23 +71,24 @@ Build commands are in `README.md`. `Backend=Mono` is the default and `Backend=IL
 
 ## Status
 
-Last update: 2026-12-25. Version 0.2.1, which only changes the plugin identifier to `onaaj.ktcdisplayoptions` and adds the MIT license. The Windows DLL was compiled, loads without errors, and kept the renamed settings file and its 165 FPS limit. The Mono DLL has not been compiled for 0.2.1.
+Last update: 2026-12-25. Version 0.2.1, which only changes the plugin identifier to `onaaj.ktcdisplayoptions` and adds the MIT license. The Windows DLL was compiled, loads without errors, and kept the renamed settings file and its 165 FPS limit. The Mono DLL was compiled and passed the automated menu check on macOS in a separate copy of the game.
 
 | System | Compiled | Tested in the game |
 |---|---|---|
-| macOS | Yes | Menu, languages and limits in 0.2.0. The user tested 0.1.0 in the real game |
+| macOS | Yes | Menu, all languages, limits, VSync at 120 Hz and the new settings file in 0.2.1, with simulated input. The user tested 0.1.0 in the real game |
 | Windows | Yes | Menu, keyboard, mouse, gamepad (by the user), all languages, limits, VSync and saved settings in 0.2.0, on two 240 Hz displays |
 | Linux, native | Yes | No |
 | Linux, Proton | Same DLL as Windows | No |
 
-Gamepad navigation is confirmed only on Windows.
+Gamepad navigation is confirmed only on Windows. Version 0.2.1 is installed in the real game on macOS; the user has not confirmed it there yet.
 
 ## Next steps
+
+**Order set by the user on 2026-12-25:** KTC Time Control on Windows goes first, in the `ktc-time-control` repository (see its `CLAUDE.md`). Linux checks for this mod come after that.
 
 1. **Windows:** when an official BepInEx build newer than 794 appears, test it in a separate copy of the game. If it works, replace the link in `README.md` and `nexus/`.
    Also replace the package in `test-builds` with the rebuilt DLL if more testing needs it.
 2. **Windows:** no checks pending for 0.2.0.
 3. **Linux:** repeat the checks with the native version, then with Proton.
-4. **macOS:** compile the Mono DLL for 0.2.1, rename the old settings file to `onaaj.ktcdisplayoptions.cfg` and check that it loads. Repeat the other checks if shared code changed.
+4. **macOS:** the user confirms 0.2.1 in the real game. Repeat the checks if shared code changed.
 5. Delete `test-builds`, and prepare 1.0.0 and the Nexus page.
-6. Bring KTC Time Control to Windows and Linux in its own repository.
