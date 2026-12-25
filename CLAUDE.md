@@ -61,9 +61,9 @@ Build commands are in `README.md`. `Backend=Mono` is the default and `Backend=IL
 - macOS and native Linux use Mono. Windows uses IL2CPP, and so does Proton because it runs the Windows version.
 - On macOS, Unity reports 60 Hz and its VSync stays at 60 FPS on faster displays. The mod sets `displaySyncEnabled` on the Metal layer and uses the refresh rate as the target. Other systems use Unity's VSync.
 - In windowed mode on a 240 Hz display, the Mac settled near 120 FPS. In full screen it reached 239.
-- The assembly generators in the official BepInEx builds 793 and 794 failed to read the Windows version of the game. This was seen by running them on a Mac, not by starting the game on Windows. Royal Regalia downloads a BepInEx 793 modified by its author; it has not been reviewed here.
+- The assembly generators in the official BepInEx builds 793 and 794 failed to read the Windows version of the game. This was first seen by running them on a Mac. On 2026-12-25, both also failed when starting separate copies of the game on Windows: Cpp2IL stops at a property without a type, no `interop` is created and no plugin loads. Build 794 was the newest one that day. Royal Regalia downloads a BepInEx 793 modified by its author; it has not been reviewed here.
 - The 0.2.0 Windows DLL in `test-builds` was compiled against references made with build 793 after skipping the properties it could not read. On 2026-12-25 it was rebuilt on Windows with .NET SDK 10.0.405 against the real `BepInEx/interop` folder, without warnings. The rebuilt DLL loads next to Royal Regalia 3.18.0, and both rows work with the mouse.
-- Windows 11, 2026-12-25: BepInEx be.793 is installed with `interop` generated and Royal Regalia loading. Its generator libraries in `core` are newer than the rest, so it appears to be the modified build.
+- Windows 11, 2026-12-25: BepInEx be.793 is installed with `interop` generated and Royal Regalia loading. It is not the official package: 17 libraries in `core` differ and one is added, among them Cpp2IL, AsmResolver and Il2CppInterop (1.6.0 instead of 1.5.3). The BepInEx libraries themselves are identical. It appears to be the build that Royal Regalia installs.
 - On that system, all 211 type and member references of the 0.2.0 Windows test package resolve against the real `interop`. That DLL loads next to Royal Regalia 3.17.0, detects 240 FPS and logs no errors.
 - Windows checks used simulated keyboard and mouse input and the FPS counter on screen, on the 2560x1600 240 Hz laptop display. In the paused menu, VSync held 240 and every limit (60, 75, 90, 120, 144, 165, 240) was met within 1 FPS, in a window and in full screen. Values survived a restart. Labels were correct in English, French, German, Italian and Japanese. Right after bringing the window to the front, VSync showed about 200 FPS; later menu samples held 240.
 - The rebuilt DLL was also checked on an external 1920x1080 240 Hz display with a different Windows scale. The maximum stayed at 240, and every limit and VSync held in a window and in full screen. After a change, the FPS counter needs about 3 seconds to settle. With VSync during play, samples stayed between 235 and 240 for about 45 seconds on the external display in full screen and about 15 seconds on the laptop display in a window. Labels are correct in all 11 game languages.
@@ -84,7 +84,8 @@ Gamepad navigation is confirmed only on Windows.
 
 ## Next steps
 
-1. **Windows:** replace the package in `test-builds` with the rebuilt DLL if more testing needs it.
+1. **Windows:** decide which BepInEx the public instructions should name. Official builds 793 and 794 do not work. Find out where Royal Regalia gets its build and whether it can be linked, or wait for a newer official one.
+   Also replace the package in `test-builds` with the rebuilt DLL if more testing needs it.
 2. **Windows:** no checks pending for 0.2.0.
 3. **Linux:** repeat the checks with the native version, then with Proton.
 4. **macOS:** repeat the checks if shared code changed.
