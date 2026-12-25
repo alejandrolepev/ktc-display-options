@@ -1,93 +1,60 @@
 using BepInEx;
-using BepInEx.Configuration;
-using BepInEx.Unity.Mono;
-using Coatsink.Common;
 using UnityEngine;
+#if IL2CPP
+using BepInEx.Unity.IL2CPP;
+#else
+using BepInEx.Unity.Mono;
+#endif
 
 namespace KtcDisplayOptions
 {
-    [BepInPlugin("alejandrolepev.ktcdisplayoptions", "KTC Display Options", "0.1.0")]
-    public class Plugin : BaseUnityPlugin
+#if IL2CPP
+    [BepInPlugin(Id, Name, Version)]
+    public class Plugin : BasePlugin
     {
-        private ConfigEntry<bool> _vsync;
-        private ConfigEntry<int> _limit;
-        private int _maximum = FrameRate.Minimum;
-        private OptionsRows _rows;
-        private bool _failed;
-        private bool _macSync;
-        private float _nextCheck;
+        public const string Id = "alejandrolepev.ktcdisplayoptions";
+        public const string Name = "KTC Display Options";
+        public const string Version = "0.2.0";
 
-        private void Awake()
+        internal static DisplayController Controller { get; private set; }
+
+        public override void Load()
         {
-            _vsync = Config.Bind("Display", "VSync", true, "Synchronize the game with the refresh rate of the monitor. While on, the FPS limit is not used.");
-            _limit = Config.Bind("Display", "FpsLimit", FrameRate.Unlimited, "Highest frame rate while VSync is off, from 60 up. 0 follows the maximum of the monitor.");
-            RefreshDisplay();
-            Logger.LogInfo($"Ready. The monitor allows up to {_maximum} fps.");
+            Controller = new DisplayController(Config, Log);
+            AddComponent<Runner>();
+        }
+    }
+
+    public class Runner : MonoBehaviour
+    {
+        public Runner(System.IntPtr pointer) : base(pointer)
+        {
         }
 
         private void Update()
         {
-            if (Time.unscaledTime >= _nextCheck)
-            {
-                _nextCheck = Time.unscaledTime + 1f;
-                RefreshDisplay();
-            }
-            Apply();
-            Menu menu = SingletonMonoBehaviour<Menu>.Inst;
-            if (menu == null || _failed)
-            {
-                return;
-            }
-
-            if (_rows == null || !_rows.BelongsTo(menu))
-            {
-                try
-                {
-                    _rows = new OptionsRows(menu, SetVSync, StepLimit);
-                }
-                catch (System.Exception error)
-                {
-                    _failed = true;
-                    Logger.LogError($"The options could not be added to the menu. Use the settings file instead. {error}");
-                    return;
-                }
-            }
-
-            if (_rows.IsVisible)
-            {
-                _rows.Refresh(_vsync.Value, FrameRate.Closest(_limit.Value, _maximum), _maximum);
-            }
-        }
-
-        private void RefreshDisplay()
-        {
-            _maximum = FrameRate.MonitorMaximum();
-            _macSync = MacDisplay.SetSync(_vsync.Value);
-        }
-
-        private void SetVSync(bool enabled)
-        {
-            _vsync.Value = enabled;
-            _nextCheck = 0f;
-        }
-
-        private void StepLimit(int direction)
-        {
-            _limit.Value = FrameRate.Next(_limit.Value, direction, _maximum);
-        }
-
-        private void Apply()
-        {
-            int count = _vsync.Value && !_macSync ? 1 : 0;
-            int limit = _vsync.Value ? (_macSync ? _maximum : -1) : FrameRate.Closest(_limit.Value, _maximum);
-            if (QualitySettings.vSyncCount != count)
-            {
-                QualitySettings.vSyncCount = count;
-            }
-            if (Application.targetFrameRate != limit)
-            {
-                Application.targetFrameRate = limit;
-            }
+            Plugin.Controller.Update();
         }
     }
+#else
+    [BepInPlugin(Id, Name, Version)]
+    public class Plugin : BaseUnityPlugin
+    {
+        public const string Id = "alejandrolepev.ktcdisplayoptions";
+        public const string Name = "KTC Display Options";
+        public const string Version = "0.2.0";
+
+        private DisplayController _controller;
+
+        private void Awake()
+        {
+            _controller = new DisplayController(Config, Logger);
+        }
+
+        private void Update()
+        {
+            _controller.Update();
+        }
+    }
+#endif
 }

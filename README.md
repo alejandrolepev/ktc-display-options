@@ -29,24 +29,45 @@ The limit is a ceiling. It cannot make the game reach a frame rate the computer 
 | System | Status |
 |---|---|
 | macOS (Apple Silicon, through Rosetta) | Tested on game version 2.5.4 |
-| Windows | Not tested yet |
-| Linux | Not tested yet |
+| Windows | Built for game version 2.5.4, not tested yet |
+| Linux, native version | Built, not tested yet |
+| Linux, Proton | Uses the Windows files, not tested yet |
 
-Works alongside KTC Time Control. This build is for the Mono version of the game. If the game folder contains `GameAssembly.dll` or `GameAssembly.so`, that copy uses IL2CPP and this build will not work.
+Works alongside KTC Time Control. There are two builds with the same options:
+
+| Build | Use it on |
+|---|---|
+| `mono` | macOS and native Linux |
+| `il2cpp` | Windows and Proton. The game folder contains `GameAssembly.dll` |
 
 ## Installation on macOS
 
 1. Install Rosetta if needed: `softwareupdate --install-rosetta`.
 2. Download [BepInEx 6 build 793, Unity Mono, macOS x64](https://builds.bepinex.dev/projects/bepinex_be) and extract it into the game folder, next to `KingdomTwoCrowns.app`.
 3. In `run_bepinex.sh`, set `executable_name="KingdomTwoCrowns.app"` and `archpreference="x86_64"`, then run `chmod +x run_bepinex.sh`.
-4. Copy `KtcDisplayOptions.dll` into `BepInEx/plugins`.
+4. Copy the `mono` build of `KtcDisplayOptions.dll` into `BepInEx/plugins`.
 5. In Steam, open Properties > Launch Options and enter the full path to the script, in quotes, followed by `%command%`:
 
 ```text
 "/full/path/to/Kingdom Two Crowns/run_bepinex.sh" %command%
 ```
 
-To uninstall, delete `BepInEx/plugins/KtcDisplayOptions.dll`.
+## Installation on native Linux
+
+1. Download [BepInEx 6 build 793, Unity Mono, Linux x64](https://builds.bepinex.dev/projects/bepinex_be) and extract it into the game folder, next to `KingdomTwoCrowns.x86`.
+2. In `run_bepinex.sh`, set `executable_name="KingdomTwoCrowns.x86"`, then run `chmod +x run_bepinex.sh`.
+3. Copy the `mono` build of `KtcDisplayOptions.dll` into `BepInEx/plugins`.
+4. In Steam, open Properties > Launch Options and enter `./run_bepinex.sh %command%`.
+
+## Installation on Windows
+
+1. Install a BepInEx 6 build for Unity IL2CPP x64 that supports the current game version. The official builds 793 and 794 could not read it in our checks.
+2. Copy the `il2cpp` build of `KtcDisplayOptions.dll` into `BepInEx/plugins`.
+3. Start the game from Steam. The first start takes longer while BepInEx prepares its files.
+
+## Uninstall
+
+Delete `BepInEx/plugins/KtcDisplayOptions.dll`.
 
 ## Settings file
 
@@ -63,7 +84,10 @@ Requires the .NET SDK and a copy of the game with BepInEx 6 installed.
 
 ```sh
 dotnet build src/KtcDisplayOptions.csproj -c Release -p:GameDir="/path/to/Kingdom Two Crowns"
+dotnet build src/KtcDisplayOptions.csproj -c Release -p:Backend=IL2CPP -p:GameDir="/path/to/Kingdom Two Crowns"
 ```
+
+The IL2CPP build needs the `BepInEx/interop` folder, which BepInEx creates the first time the game starts.
 
 On macOS, `GameDir` defaults to the standard Steam folder.
 

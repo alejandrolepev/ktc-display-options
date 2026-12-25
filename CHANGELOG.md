@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0
+- Added a build for the Windows version of the game (IL2CPP).
+- The Mono build now covers macOS and native Linux.
+
 ## 0.1.0
 - Added VSync and FPS limit to the game's options menu.
 - VSync follows the real refresh rate of the monitor, including Mac displays above 60 Hz.

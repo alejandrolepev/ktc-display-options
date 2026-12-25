@@ -1,6 +1,9 @@
 using System;
+#if !IL2CPP
 using System.Reflection;
+#endif
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 namespace KtcDisplayOptions
@@ -28,10 +31,9 @@ namespace KtcDisplayOptions
         public OptionsRows(Menu menu, Action<bool> setVSync, Action<int> stepLimit)
         {
             _menu = menu;
-            FieldInfo field = typeof(Menu).GetField("optionsPanel", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
-            _overlay = (RectTransform)((CanvasGroup)field.GetValue(menu)).transform;
-            _panel = (RectTransform)_overlay.Find("Options Panel");
-            _list = (RectTransform)_panel.Find("Options");
+            _overlay = OptionsPanel(menu).GetComponent<RectTransform>();
+            _panel = _overlay.Find("Options Panel").GetComponent<RectTransform>();
+            _list = _panel.Find("Options").GetComponent<RectTransform>();
             _panelHeight = _panel.sizeDelta.y;
             _originalRows = _list.childCount;
 
@@ -50,7 +52,7 @@ namespace KtcDisplayOptions
 
                 _vsync = vsyncRow.GetComponent<Toggle>();
                 _vsync.onValueChanged = new Toggle.ToggleEvent();
-                _vsync.onValueChanged.AddListener(enabled => { PlaySound(); setVSync(enabled); });
+                _vsync.onValueChanged.AddListener(ToUnity(enabled => { PlaySound(); setVSync(enabled); }));
                 _vsyncLabel = vsyncRow.transform.Find("Label").GetComponent<LocalizedText>();
                 _vsyncValue = vsyncRow.transform.Find("ToggleControls/Current").GetComponent<LocalizedText>();
 
@@ -61,9 +63,9 @@ namespace KtcDisplayOptions
                 _lower = controls.Find("Button Left").GetComponent<Button>();
                 _higher = controls.Find("Button Right").GetComponent<Button>();
                 _lower.onClick = new Button.ButtonClickedEvent();
-                _lower.onClick.AddListener(() => { PlaySound(); stepLimit(-1); });
+                _lower.onClick.AddListener(ToUnity(() => { PlaySound(); stepLimit(-1); }));
                 _higher.onClick = new Button.ButtonClickedEvent();
-                _higher.onClick.AddListener(() => { PlaySound(); stepLimit(1); });
+                _higher.onClick.AddListener(ToUnity(() => { PlaySound(); stepLimit(1); }));
             }
             catch
             {
@@ -96,6 +98,34 @@ namespace KtcDisplayOptions
             _higher.interactable = !vsync;
             _limitValue.text = limit.ToString();
             _limitValue.color = vsync ? new Color(_limitColor.r, _limitColor.g, _limitColor.b, 0.35f) : _limitColor;
+        }
+
+        private static UnityAction ToUnity(Action action)
+        {
+#if IL2CPP
+            return action;
+#else
+            return new UnityAction(action);
+#endif
+        }
+
+        private static UnityAction<bool> ToUnity(Action<bool> action)
+        {
+#if IL2CPP
+            return action;
+#else
+            return new UnityAction<bool>(action);
+#endif
+        }
+
+        private static CanvasGroup OptionsPanel(Menu menu)
+        {
+#if IL2CPP
+            return menu.optionsPanel;
+#else
+            FieldInfo field = typeof(Menu).GetField("optionsPanel", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+            return (CanvasGroup)field.GetValue(menu);
+#endif
         }
 
         private void Resize()
