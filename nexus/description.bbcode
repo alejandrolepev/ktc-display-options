@@ -1,0 +1,27 @@
+[size=5][b]KTC Display Options[/b][/size]
+Adds VSync and an FPS limit to the options menu of Kingdom Two Crowns.
+
+[size=4][b]Features[/b][/size]
+[list]
+[*]Two new rows in the game's own options menu, with the same look, sounds and navigation
+[*]No 60 FPS lock from the first start: VSync follows the real refresh rate of the monitor
+[*]FPS limit from 60 up to what the monitor allows
+[*]Labels follow the language selected in the game
+[*]Settings are saved between sessions
+[/list]
+
+[size=4][b]How to use[/b][/size]
+Open the menu, choose Options and turn VSync off to use the FPS limit. The limit is a ceiling: it cannot make the game reach a frame rate the computer cannot handle. With VSync off, some displays may show tearing.
+
+[size=4][b]Compatibility[/b][/size]
+Tested on macOS (Apple Silicon, through Rosetta) with game version 2.5.4. Windows and Linux are not tested yet. Requires BepInEx 6 for Unity Mono. Works alongside KTC Time Control.
+
+[size=4][b]Installation on macOS[/b][/size]
+[list=1]
+[*]Install Rosetta if needed: softwareupdate --install-rosetta
+[*]Download BepInEx 6 build 793 (Unity Mono, macOS x64) from [url=https://builds.bepinex.dev/projects/bepinex_be]builds.bepinex.dev[/url] and extract it next to KingdomTwoCrowns.app
+[*]In run_bepinex.sh, set executable_name="KingdomTwoCrowns.app" and archpreference="x86_64", then run: chmod +x run_bepinex.sh
+[*]Copy KtcDisplayOptions.dll into BepInEx/plugins
+[*]In Steam, open Properties > Launch Options and enter: "/full/path/to/Kingdom Two Crowns/run_bepinex.sh" %command%
+[/list]
+To uninstall, delete BepInEx/plugins/KtcDisplayOptions.dll.
