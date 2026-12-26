@@ -14,7 +14,7 @@ Adds VSync and an FPS limit to the options menu of Kingdom Two Crowns.
 Open the menu, choose Options and turn VSync off to use the FPS limit. The limit is a ceiling: it cannot make the game reach a frame rate the computer cannot handle. With VSync off, some displays may show tearing.
 
 [size=4][b]Compatibility[/b][/size]
-Tested on macOS (Apple Silicon, through Rosetta) with game version 2.5.4. Windows and Linux are not tested yet. Requires BepInEx 6 for Unity Mono. Works alongside KTC Time Control.
+Tested on macOS (Apple Silicon, through Rosetta) with game version 2.5.4, and on Windows with game version 2.5.5. On Linux, tested with game version 2.5.5: with Proton 11 using keyboard, mouse and gamepad (also next to Royal Regalia), and in the native version using keyboard. Starting the native version through Steam is not tested yet. With Proton, VSync may run slightly above the refresh rate; for an exact ceiling, use the FPS limit. Requires BepInEx 6: Unity Mono on macOS and native Linux, Unity IL2CPP on Windows and Proton. Works alongside KTC Time Control.
 
 [size=4][b]Installation on macOS[/b][/size]
 [list=1]
@@ -23,5 +23,29 @@ Tested on macOS (Apple Silicon, through Rosetta) with game version 2.5.4. Window
 [*]In run_bepinex.sh, set executable_name="KingdomTwoCrowns.app" and archpreference="x86_64", then run: chmod +x run_bepinex.sh
 [*]Copy KtcDisplayOptions.dll into BepInEx/plugins
 [*]In Steam, open Properties > Launch Options and enter: "/full/path/to/Kingdom Two Crowns/run_bepinex.sh" %command%
+[/list]
+[size=4][b]Installation on native Linux[/b][/size]
+[list=1]
+[*]Download BepInEx 6 build 793 (Unity Mono, Linux x64) from [url=https://builds.bepinex.dev/projects/bepinex_be]builds.bepinex.dev[/url] and extract it next to KingdomTwoCrowns.x86
+[*]In run_bepinex.sh, set executable_name="KingdomTwoCrowns.x86", then run: chmod +x run_bepinex.sh
+[*]Copy the mono build of KtcDisplayOptions.dll into BepInEx/plugins
+[*]In Steam, open Properties > Launch Options and enter: ./run_bepinex.sh %command%
+[/list]
+On laptops with two graphics cards, the native version may use the integrated one. To use an NVIDIA card, enter: __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia ./run_bepinex.sh %command%
+
+[size=4][b]Installation on Linux with Proton[/b][/size]
+[list=1]
+[*]In Steam, open Properties > Compatibility and choose a Proton version. Steam downloads the Windows version of the game
+[*]Follow the Windows steps below to install BepInEx and the il2cpp build of KtcDisplayOptions.dll
+[*]In Steam, open Properties > Launch Options and enter: WINEDLLOVERRIDES="winhttp=n,b" %command%
+[/list]
+
+[size=4][b]Installation on Windows[/b][/size]
+The official BepInEx builds 793 and 794 cannot read the current game version, so no mod loads with them. Until a newer official build works, use the unofficial version patched for this game by abevol, the author of Royal Regalia. If Royal Regalia already installed BepInEx, skip the first two steps.
+[list=1]
+[*]Download BepInEx 6 build 793 KTC Fix (Windows x64) from [url=https://github.com/abevol/KTC-ModDevLibs/releases/tag/bepinex-be.793-ktc.1]GitHub[/url]
+[*]If another BepInEx is installed, delete BepInEx/core and BepInEx/interop. Then extract the file next to KingdomTwoCrowns.exe
+[*]Copy the il2cpp build of KtcDisplayOptions.dll into BepInEx/plugins
+[*]Start the game from Steam. The first start takes longer while BepInEx prepares its files
 [/list]
 To uninstall, delete BepInEx/plugins/KtcDisplayOptions.dll.
