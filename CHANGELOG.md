@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.0
+- First release.
+- Tested on Linux, with the native version of the game and with Proton 11.
+- Added installation steps for native Linux and Proton.
+
 ## 0.2.1
 - The settings file is now `onaaj.ktcdisplayoptions.cfg`. To keep the settings of an earlier version, rename the old file.
 - Added the MIT license.

@@ -14,7 +14,7 @@ namespace KtcDisplayOptions
     {
         public const string Id = "onaaj.ktcdisplayoptions";
         public const string Name = "KTC Display Options";
-        public const string Version = "0.2.1";
+        public const string Version = "1.0.0";
 
         internal static DisplayController Controller { get; private set; }
 
@@ -42,7 +42,7 @@ namespace KtcDisplayOptions
     {
         public const string Id = "onaaj.ktcdisplayoptions";
         public const string Name = "KTC Display Options";
-        public const string Version = "0.2.1";
+        public const string Version = "1.0.0";
 
         private DisplayController _controller;
 

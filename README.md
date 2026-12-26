@@ -42,6 +42,8 @@ Works alongside KTC Time Control. There are two builds with the same options:
 | `mono` | macOS and native Linux |
 | `il2cpp` | Windows and Proton. The game folder contains `GameAssembly.dll` |
 
+Each release package contains the right build for the system in its name. Extract it into the game folder instead of copying the DLL.
+
 ## Installation on macOS
 
 1. Install Rosetta if needed: `softwareupdate --install-rosetta`.
