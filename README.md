@@ -31,7 +31,7 @@ The limit is a ceiling. It cannot make the game reach a frame rate the computer 
 | macOS (Apple Silicon, through Rosetta) | Tested on game version 2.5.4 |
 | Windows | Tested on game version 2.5.5 with keyboard, mouse and gamepad |
 | Linux, native version | Tested on game version 2.5.5 with keyboard. Starting it through Steam is not tested yet |
-| Linux, Proton | Tested with Proton 11 on game version 2.5.5 with keyboard, mouse and gamepad, also next to Royal Regalia |
+| Linux, Proton | Tested with Proton 11 on game version 2.5.5 with keyboard, mouse and gamepad |
 
 With Proton, VSync may run slightly above the refresh rate of the monitor. For an exact ceiling, use the FPS limit.
 
@@ -59,9 +59,9 @@ Each release package contains the right build for the system in its name. Extrac
 ## Installation on native Linux
 
 1. Download [BepInEx 6 build 793, Unity Mono, Linux x64](https://builds.bepinex.dev/projects/bepinex_be) and extract it into the game folder, next to `KingdomTwoCrowns.x86`.
-2. In `run_bepinex.sh`, set `executable_name="KingdomTwoCrowns.x86"`, then run `chmod +x run_bepinex.sh`.
+2. In `run_bepinex.sh`, which comes with BepInEx, set `executable_name="KingdomTwoCrowns.x86"`, then run `chmod +x run_bepinex.sh`.
 3. Copy the `mono` build of `KtcDisplayOptions.dll` into `BepInEx/plugins`.
-4. In Steam, open Properties > Launch Options and enter `./run_bepinex.sh %command%`.
+4. In Steam, open Properties > Launch Options and enter `./run_bepinex.sh %command%`. Steam then runs the script every time the game starts, which loads BepInEx and the mods.
 
 On laptops with two graphics cards, the native version may use the integrated one. To use an NVIDIA card, enter this instead:
 
@@ -81,7 +81,7 @@ WINEDLLOVERRIDES="winhttp=n,b" %command%
 
 ## Installation on Windows
 
-The official BepInEx builds 793 and 794 cannot read the current game version, so no mod loads with them. Until a newer official build works, use the unofficial version patched for this game by abevol, the author of Royal Regalia. If Royal Regalia already installed BepInEx, skip steps 1 and 2.
+The official BepInEx builds 793 and 794 cannot read the current game version, so no mod loads with them. Until a newer official build works, use the unofficial version patched for this game by abevol. If that version is already installed, skip steps 1 and 2.
 
 1. Download [BepInEx 6 build 793 KTC Fix, Windows x64](https://github.com/abevol/KTC-ModDevLibs/releases/tag/bepinex-be.793-ktc.1).
 2. If another BepInEx is installed, delete `BepInEx/core` and `BepInEx/interop`. Then extract the file into the game folder, next to `KingdomTwoCrowns.exe`.
